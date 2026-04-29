@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML-SUGU - Le Marché Digital du Mali</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #008037;
+    --orange: #ff6600;
+    --gold: #FFD700;
+    --red: #dc3545;
+    --dark: #1a1a1a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ============ NAVBAR ============ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 30px;
+    background: white;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.logo-emoji { font-size: 32px; }
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+.nav-links span {
+    cursor: pointer;
+    font-weight: 600;
+    color: #333;
+    transition: all 0.3s;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 14px;
+    position: relative;
+}
+.nav-links span:hover {
+    color: var(--green);
+    background: #e8f5e9;
+}
+.nav-links span.active-link {
+    color: var(--green);
+    background: #e8f5e9;
+}
+.notif-badge {
+    background: var(--red);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-size: 11px;
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: none;
+}
+
+/* ============ PHONE BANNER ============ */
+.phone-banner {
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    color: white;
+    text-align: center;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+.phone-numbers {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.phone-number {
+    background: var(--green);
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+.phone-number:hover {
+    transform: scale(1.05);
+    background: var(--orange);
+    border-color: white;
+}
+.whatsapp-btn {
+    background: #25D366;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+.whatsapp-btn:hover { transform: scale(1.05); }
+
+/* ============ HERO ============ */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px;
+    margin: 15px;
+    border-radius: 20px;
+    color: white;
+    background: linear-gradient(135deg, #008037, #00a844, #ff6600);
+    box-shadow: 0 15px 30px rgba(0,128,55,0.3);
+    flex-wrap: wrap;
+    gap: 30px;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 500px;
+    height: 500px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+}
+.hero-text { flex: 1; min-width: 280px; position: relative; z-index: 1; }
+.hero img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+    border: 3px solid rgba(255,255,255,0.3);
+}
+.hero h1 { font-size: clamp(28px, 5vw, 42px); margin: 0 0 10px 0; line-height: 1.2; }
+.hero span { color: var(--gold); }
+.hero .subtitle { font-size: 16px; margin-bottom: 20px; opacity: 0.9; }
+.btn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 5px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s;
+    display: inline-block;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+.btn-main { background: white; color: var(--green); }
+.btn-orange { background: var(--orange); color: white; }
+.btn-green { background: var(--green); color: white; }
+.btn-gold { background: var(--gold); color: #333; }
+.btn-outline { background: transparent; color: white; border: 2px solid white; }
+
+/* ============ GRID & CARDS ============ */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    transition: all 0.3s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #eee;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+.card-image-container {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+.card img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+.card:hover img { transform: scale(1.05); }
+.card-body { 
+    padding: 18px; 
+    text-align: center; 
+    flex: 1; 
+    display: flex; 
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card-body h3 { 
+    margin: 0 0 8px 0; 
+    font-size: 16px; 
+    color: #333; 
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.3;
+}
+.price { 
+    color: var(--orange); 
+    font-weight: 700; 
+    font-size: 20px; 
+    margin-bottom: 8px; 
+}
+.category-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--orange);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 600;
+    z-index: 2;
+}
+.buy-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    margin-top: 8px;
+    background: var(--green);
+    color: white;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+}
+.buy-btn:hover { 
+    background: #00662c; 
+    transform: scale(1.02);
+}
+
+/* ============ SECTION TITRE ============ */
+.section-title {
+    text-align: center;
+    padding: 10px 20px 0 20px;
+    margin: 20px 0 5px 0;
+    font-size: 24px;
+    color: #333;
+}
+.section-title span { color: var(--green); }
+
+/* ============ HOME PRODUCTS SECTION ============ */
+.home-products-section {
+    background: white;
+    margin: 15px;
+    border-radius: 20px;
+    padding: 25px 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.home-products-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+.home-products-section .section-header h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #333;
+}
+.home-products-section .section-header h2 span { color: var(--green); }
+.view-all-link {
+    color: var(--orange);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+.view-all-link:hover {
+    color: #cc5200;
+    text-decoration: underline;
+}
+.empty-home {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+}
+.empty-home h3 {
+    margin: 10px 0;
+    color: #666;
+}
+
+/* ============ FORM STYLES ============ */
+.form-container {
+    background: white;
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 800px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.form-container h2 { 
+    text-align: center; 
+    color: #333; 
+    margin-top: 0; 
+}
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+@media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; padding: 10px; }
+}
+input, select, textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 8px 0 15px 0;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    transition: all 0.3s;
+    background: #fafafa;
+}
+input:focus, select:focus, textarea:focus { 
+    outline: none; 
+    border-color: var(--green); 
+    background: white;
+    box-shadow: 0 0 0 3px rgba(0,128,55,0.1);
+}
+label { font-weight: 600; color: #333; display: block; font-size: 14px; }
+.required-star { color: var(--red); }
+small { color: #888; font-size: 12px; }
+
+/* ============ IMAGE UPLOAD ZONE ============ */
+.image-upload-zone {
+    border: 3px dashed #ccc;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #fafafa;
+    margin: 10px 0 15px 0;
+    position: relative;
+}
+.image-upload-zone:hover {
+    border-color: var(--green);
+    background: #f0f8f4;
+}
+.image-upload-zone.dragover {
+    border-color: var(--orange);
+    background: #fff3e0;
+}
+.image-upload-zone input[type="file"] { display: none; }
+.upload-icon {
+    font-size: 48px;
+    color: #ccc;
+    margin-bottom: 10px;
+}
+.image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    justify-content: center;
+}
+.image-preview-item {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #e0e0e0;
+}
+.image-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.image-preview-item .remove-img {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.url-import-section {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+.url-import-section input { flex: 1; margin: 0; }
+
+/* ============ IMPORT SECTION ============ */
+.import-section {
+    background: #f8fdf9;
+    border: 2px dashed var(--green);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    text-align: center;
+}
+.import-section h3 { color: var(--green); margin-top: 0; }
+.import-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+/* ============ ADMIN PANEL ============ */
+.admin-panel {
+    background: white;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 1000px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.admin-panel h2 { color: #333; text-align: center; }
+.pending-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 13px;
+}
+.pending-table th {
+    background: var(--dark);
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+.pending-table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+.pending-table tr:hover { background: #f5f5f5; }
+.pending-table img { width: 50px; height: 50px; object-fit: cover; border-radius: 5px; }
+.action-btns { display: flex; gap: 5px; }
+.btn-sm {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+}
+.btn-approve { background: #28a745; color: white; }
+.btn-reject { background: var(--red); color: white; }
+
+/* ============ MODAL ============ */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 24px;
+    color: #999;
+    background: none;
+    border: none;
+}
+.modal-phone {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--green);
+    margin: 10px 0;
+    padding: 10px;
+    background: #f0f8f4;
+    border-radius: 10px;
+}
+.modal-whatsapp {
+    display: inline-block;
+    background: #25D366;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    margin: 8px;
+    transition: transform 0.2s;
+}
+.modal-whatsapp:hover { transform: scale(1.05); }
+
+/* ============ SECTIONS ============ */
+.section { display: none; flex: 1; padding-bottom: 30px; }
+.active { display: block; animation: fadeIn 0.4s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ============ FOOTER ============ */
+.footer {
+    background: #1a1a1a;
+    color: #aaa;
+    text-align: center;
+    padding: 25px;
+    margin-top: auto;
+    font-size: 13px;
+}
+.footer strong { color: white; }
+.footer .phone-list {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+}
+
+/* ============ SEARCH ============ */
+.search-bar {
+    padding: 15px 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.search-bar input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 2px solid #e0e0e0;
+    margin: 0;
+}
+.search-bar select {
+    width: auto;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 2px solid #e0e0e0;
+    margin: 0;
+}
+
+/* ============ TABS ============ */
+.tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.tab-btn {
+    padding: 10px 20px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+.tab-btn.active-tab {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+/* ============ TOAST ============ */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    background: #333;
+    color: white;
+    border-radius: 10px;
+    z-index: 3000;
+    animation: slideIn 0.3s;
+    font-size: 14px;
+    max-width: 400px;
+}
+.toast-success { background: #28a745; }
+.toast-error { background: var(--red); }
+.toast-info { background: #17a2b8; }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* ============ PASSWORD MODAL ============ */
+.password-modal-content { max-width: 400px; }
+.password-input {
+    font-size: 24px;
+    letter-spacing: 10px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <span class="logo-emoji">🛒</span> ML-SUGU
+    </div>
+    <div class="nav-links">
+        <span onclick="show('home')" class="active-link" id="nav-home">🏠 Accueil</span>
+        <span onclick="show('shop')" id="nav-shop">🛍️ Boutique</span>
+        <span onclick="show('add')" id="nav-add">📦 Publier</span>
+        <span onclick="show('import')" id="nav-import">📥 Import</span>
+        <span onclick="showAdmin()" id="nav-admin">
+            🔒 Admin
+            <span class="notif-badge" id="adminBadge">0</span>
+        </span>
+    </div>
+</div>
+
+<!-- PHONE BANNER -->
+<div class="phone-banner">
+    <span>📞 <strong>Commandez :</strong></span>
+    <div class="phone-numbers">
+        <span class="phone-number" onclick="call('+22377913949')">📱 +223 77 91 39 49</span>
+        <span class="phone-number" onclick="call('+22390282440')">📱 +223 90 28 24 40</span>
+        <span class="phone-number" onclick="call('+22369800656')">📱 +223 69 80 06 56</span>
+    </div>
+    <button class="whatsapp-btn" onclick="whatsapp('22377913949')">💬 WhatsApp</button>
+</div>
+
+<!-- ==================== HOME ==================== -->
+<div id="home" class="section active">
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Bienvenue sur <span>ML-SUGU</span></h1>
+            <p class="subtitle">Le marché digital N°1 au Mali 🇲🇱</p>
+            <p style="font-size: 15px; margin-bottom: 20px;">
+                <strong>🚗 Voitures • 🏍️ Motos • 👕 Vêtements • 🏠 Immobilier • 📱 High-Tech</strong>
+            </p>
+            <button class="btn btn-main" onclick="show('shop')">🔍 Explorer les articles</button>
+            <button class="btn btn-orange" onclick="show('add')">📢 Publier gratuitement</button>
+            <button class="btn btn-outline" onclick="show('import')">📥 Importation rapide</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600" alt="ML-SUGU Market" loading="lazy">
+    </div>
+    
+    <!-- DERNIÈRES ANNONCES SUR L'ACCUEIL -->
+    <div class="home-products-section" id="homeProductsSection">
+        <div class="section-header">
+            <h2>🆕 <span>Dernières annonces</span></h2>
+            <span class="view-all-link" onclick="show('shop')">Voir tout →</span>
+        </div>
+        <div class="grid" id="homeProductsGrid"></div>
+    </div>
+    
+    <!-- CONTACTS -->
+    <div style="text-align: center; padding: 25px; background: white; margin: 15px; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+        <h3 style="color: var(--green);">📱 Nos contacts pour vos commandes</h3>
+        <p style="color: #888; margin-bottom: 15px;">Appelez directement ou commandez via WhatsApp</p>
+        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 15px 0;">
+            <div style="background: #f0f8f4; padding: 12px 20px; border-radius: 12px; cursor: pointer;" onclick="call('+22377913949')">
+                <strong style="color: var(--green);">+223 77 91 39 49</strong><br><small>Principal</small>
+            </div>
+            <div style="background: #f0f8f4; padding: 12px 20px; border-radius: 12px; cursor: pointer;" onclick="call('+22390282440')">
+                <strong style="color: var(--green);">+223 90 28 24 40</strong><br><small>Secondaire</small>
+            </div>
+            <div style="background: #f0f8f4; padding: 12px 20px; border-radius: 12px; cursor: pointer;" onclick="call('+22369800656')">
+                <strong style="color: var(--green);">+223 69 80 06 56</strong><br><small>Tertiaire</small>
+            </div>
+        </div>
+        <button class="btn btn-green" onclick="whatsapp('22377913949')">💬 WhatsApp Direct</button>
+        <p style="font-size: 12px; color: #999; margin-top: 10px;">💳 Paiement à la livraison • 🔒 Transaction sécurisée</p>
+    </div>
+</div>
+
+<!-- ==================== SHOP ==================== -->
+<div id="shop" class="section">
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Rechercher un produit..." oninput="renderShop()">
+        <select id="categoryFilter" onchange="renderShop()">
+            <option value="all">📂 Toutes catégories</option>
+            <option value="Voiture">🚗 Voiture</option>
+            <option value="Moto">🏍️ Moto</option>
+            <option value="Vêtement">👕 Vêtement</option>
+            <option value="Maison">🏠 Maison/Immobilier</option>
+            <option value="Électronique">📱 Électronique</option>
+            <option value="Meuble">🪑 Meuble</option>
+            <option value="Alimentation">🍽️ Alimentation</option>
+            <option value="Service">💼 Service</option>
+            <option value="Autre">📦 Autre</option>
+        </select>
+    </div>
+    <div style="text-align: center; padding: 5px 20px; color: #888; font-size: 14px;">
+        <span id="productCount">0</span> produit(s) disponible(s)
+    </div>
+    <div class="grid" id="productsGrid"></div>
+</div>
+
+<!-- ==================== ADD PRODUCT ==================== -->
+<div id="add" class="section">
+    <div class="form-container">
+        <h2>📦 Publier un produit</h2>
+        <p style="text-align: center; color: #888; margin-bottom: 15px;">
+            ⚠️ Votre produit sera examiné avant d'être visible publiquement
+        </p>
+        
+        <div class="form-row">
+            <div>
+                <label>Catégorie <span class="required-star">*</span></label>
+                <select id="category">
+                    <option value="">Sélectionnez</option>
+                    <option value="Voiture">🚗 Voiture</option>
+                    <option value="Moto">🏍️ Moto</option>
+                    <option value="Vêtement">👕 Vêtement</option>
+                    <option value="Maison">🏠 Maison/Immobilier</option>
+                    <option value="Électronique">📱 Électronique</option>
+                    <option value="Meuble">🪑 Meuble</option>
+                    <option value="Alimentation">🍽️ Alimentation</option>
+                    <option value="Service">💼 Service</option>
+                    <option value="Autre">📦 Autre</option>
+                </select>
+            </div>
+            <div>
+                <label>Nom du produit <span class="required-star">*</span></label>
+                <input id="name" placeholder="Ex: Toyota Corolla 2022">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div>
+                <label>Prix en FCFA <span class="required-star">*</span></label>
+                <input id="price" type="number" placeholder="Ex: 5000000">
+            </div>
+            <div>
+                <label>📱 VOTRE numéro (confidentiel) <span class="required-star">*</span></label>
+                <input id="sellerPhone" type="tel" placeholder="+223 XX XX XX XX">
+                <small>🔒 Seul l'administrateur verra ce numéro. Le client contactera ML-SUGU pour acheter.</small>
+            </div>
+        </div>
+        
+        <label>📷 Image du produit <span class="required-star">*</span></label>
+        <div class="image-upload-zone" id="imageDropZone" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">📁</div>
+            <p><strong>Cliquez ou glissez vos images ici</strong></p>
+            <p style="color: #999; font-size: 12px;">JPG, PNG, WEBP - Max 5 Mo</p>
+            <input type="file" id="fileInput" accept="image/*" multiple onchange="handleFileSelect(event)" style="display:none;">
+        </div>
+        <div class="image-preview" id="imagePreview"></div>
+        
+        <div class="url-import-section">
+            <input type="text" id="imageUrlInput" placeholder="Ou collez un lien d'image (URL)...">
+            <button class="btn btn-green" onclick="addImageFromUrl()" style="margin:0; white-space:nowrap;">+ Ajouter</button>
+        </div>
+        
+        <label>Description (optionnel)</label>
+        <textarea id="description" placeholder="Décrivez votre produit..." rows="3"></textarea>
+        
+        <button class="btn btn-orange" style="width: 100%; margin-top: 15px;" onclick="submitProduct()">
+            📢 Soumettre pour validation
+        </button>
+        <p style="text-align: center; font-size: 12px; color: #999; margin-top: 10px;">
+            ✅ Votre produit sera visible après validation par l'administrateur
+        </p>
+    </div>
+</div>
+
+<!-- ==================== IMPORT ==================== -->
+<div id="import" class="section">
+    <div class="form-container">
+        <h2>📥 Importation en masse</h2>
+        <p style="text-align: center; color: #888;">Importez plusieurs produits rapidement</p>
+        
+        <div class="import-section">
+            <h3>📋 Format texte (coller)</h3>
+            <p style="font-size: 12px; color: #888;">Format : <strong>Catégorie | Nom | Prix FCFA | URL Image | Téléphone</strong></p>
+            <textarea id="bulkInput" style="min-height: 150px; font-family: monospace; font-size: 12px;" placeholder="Voiture | Toyota Corolla 2022 | 5000000 | https://exemple.com/toyota.jpg | +22377913949
+Moto | Yamaha 125 | 1500000 | https://exemple.com/yamaha.jpg | +22390282440
+Vêtement | Costume homme | 50000 | https://exemple.com/costume.jpg | +22369800656"></textarea>
+            <div class="import-buttons">
+                <button class="btn btn-green" onclick="parseBulkImport()">👁️ Aperçu</button>
+                <button class="btn btn-orange" onclick="executeBulkImport()">📥 Tout importer</button>
+                <button class="btn btn-main" onclick="document.getElementById('bulkInput').value=''; document.getElementById('bulkPreview').innerHTML='';">🗑️ Effacer</button>
+            </div>
+            <div id="bulkPreview" style="margin-top: 15px; max-height: 200px; overflow-y: auto;"></div>
+        </div>
+        
+        <div class="import-section">
+            <h3>📁 Importer un fichier</h3>
+            <input type="file" id="fileUpload" accept=".csv,.txt" onchange="importFromFile(event)">
+            <p style="font-size: 12px; color: #999;">CSV ou TXT - Une ligne par produit</p>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== ADMIN PANEL ==================== -->
+<div id="admin" class="section">
+    <div class="admin-panel">
+        <h2>🔒 Panneau d'administration</h2>
+        <p style="text-align: center; color: #888;">Gérez les produits en attente de validation</p>
+        
+        <div class="tabs">
+            <button class="tab-btn active-tab" onclick="switchAdminTab('pending')">⏳ En attente (<span id="pendingCount">0</span>)</button>
+            <button class="tab-btn" onclick="switchAdminTab('approved')">✅ Approuvés (<span id="approvedCount">0</span>)</button>
+            <button class="tab-btn" onclick="switchAdminTab('all')">📋 Tous</button>
+        </div>
+        
+        <div id="pendingProducts" style="overflow-x: auto;"></div>
+        <div id="approvedProducts" style="display: none; overflow-x: auto;"></div>
+        <div id="allProducts" style="display: none; overflow-x: auto;"></div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn btn-green" onclick="approveAll()">✅ Tout approuver</button>
+            <button class="btn btn-main" onclick="exportProducts()">📥 Exporter tous les produits</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MODAL ACHAT ==================== -->
+<div id="purchaseModal" class="modal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('purchaseModal')">&times;</button>
+        <h2>🛒 Commander ce produit</h2>
+        <p id="modalProductName" style="font-size: 18px;"></p>
+        <p id="modalProductPrice" style="font-size: 24px; color: var(--orange); font-weight: bold;"></p>
+        <p style="margin-top: 10px;">📞 Contactez ML-SUGU pour finaliser votre achat :</p>
+        <div class="modal-phone" onclick="call('+22377913949')">📱 +223 77 91 39 49</div>
+        <div class="modal-phone" onclick="call('+22390282440')">📱 +223 90 28 24 40</div>
+        <div class="modal-phone" onclick="call('+22369800656')">📱 +223 69 80 06 56</div>
+        <a id="whatsappLink" href="#" target="_blank" class="modal-whatsapp" style="text-decoration:none;">
+            💬 Commander via WhatsApp
+        </a>
+        <p style="font-size: 12px; color: #888; margin-top: 15px;">🔒 Le numéro du vendeur reste confidentiel.<br>ML-SUGU gère la transaction en toute sécurité.</p>
+    </div>
+</div>
+
+<!-- MODAL MOT DE PASSE ADMIN -->
+<div id="passwordModal" class="modal">
+    <div class="modal-content password-modal-content">
+        <button class="modal-close" onclick="closeModal('passwordModal')">&times;</button>
+        <h3>🔐 Accès administrateur</h3>
+        <p>Entrez le code d'accès</p>
+        <input type="password" id="adminPassword" class="password-input" placeholder="••••••••••" maxlength="20" onkeypress="if(event.key==='Enter')verifyAdmin()">
+        <button class="btn btn-green" onclick="verifyAdmin()" style="margin-top:15px;">Accéder</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p><strong>ML-SUGU</strong> - Le marché de confiance au Mali 🇲🇱</p>
+    <p>📍 Hamdallaye ACI 2000, à côté de la boulangerie Badjelika</p>
+    <div class="phone-list">
+        <span>📞 +223 77 91 39 49</span>
+        <span>📞 +223 90 28 24 40</span>
+        <span>📞 +223 69 80 06 56</span>
+    </div>
+    <p>💬 WhatsApp disponible • Paiement à la livraison</p>
+</div>
+
+<script>
+// ==================== CONFIGURATION ====================
+const MY_PHONE_NUMBERS = ["+22377913949", "+22390282440", "+22369800656"];
+const PRIMARY_PHONE = "22377913949";
+const ADMIN_PASSWORD = "Adama7791"; // Mot de passe administrateur (modifiable)
+const MAX_HOME_PRODUCTS = 6; // Nombre de produits à afficher sur l'accueil
+
+// ==================== DONNÉES ====================
+let allProducts = JSON.parse(localStorage.getItem("mlsugu_all_products")) || [];
+let tempImages = [];
+
+// ==================== NAVIGATION ====================
+function show(sectionId) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+    
+    document.querySelectorAll('.nav-links span').forEach(s => s.classList.remove('active-link'));
+    let navMap = { 'home': 'nav-home', 'shop': 'nav-shop', 'add': 'nav-add', 'import': 'nav-import' };
+    if (navMap[sectionId]) document.getElementById(navMap[sectionId]).classList.add('active-link');
+    
+    if (sectionId === 'shop') renderShop();
+    if (sectionId === 'home') renderHomeProducts();
+    if (sectionId === 'admin') renderAdmin();
+    
+    updateAdminBadge();
+}
+
+function showAdmin() {
+    document.getElementById('passwordModal').style.display = 'flex';
+    document.getElementById('adminPassword').value = '';
+    setTimeout(() => document.getElementById('adminPassword').focus(), 300);
+}
+
+function verifyAdmin() {
+    let password = document.getElementById('adminPassword').value;
+    if (password === ADMIN_PASSWORD) {
+        closeModal('passwordModal');
+        show('admin');
+        renderAdmin();
+        toast('✅ Accès administrateur autorisé', 'success');
+    } else {
+        toast('❌ Code incorrect !', 'error');
+        document.getElementById('adminPassword').value = '';
+    }
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = 'none';
+}
+
+function toast(message, type = 'info') {
+    let t = document.createElement('div');
+    t.className = `toast toast-${type}`;
+    t.textContent = message;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3000);
+}
+
+function call(number) { window.open('tel:' + number); }
+function whatsapp(number) { window.open('https://wa.me/' + number.replace(/[+\s]/g, ''), '_blank'); }
+
+// ==================== RENDU PRODUITS ACCUEIL ====================
+function renderHomeProducts() {
+    let approvedProducts = allProducts.filter(p => p.status === 'approved');
+    
+    // Trier par date (les plus récents d'abord)
+    let recentProducts = [...approvedProducts]
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .slice(0, MAX_HOME_PRODUCTS);
+    
+    let grid = document.getElementById('homeProductsGrid');
+    
+    if (recentProducts.length === 0) {
+        grid.innerHTML = `
+            <div style="grid-column: 1/-1;" class="empty-home">
+                <h3>🛒 Aucune annonce pour le moment</h3>
+                <p>Soyez le premier à publier un produit !</p>
+                <button class="btn btn-orange" onclick="show('add')">📢 Publier maintenant</button>
+            </div>`;
+        return;
+    }
+    
+    let html = '';
+    recentProducts.forEach(p => {
+        let prixFormate = Number(p.price).toLocaleString('fr-FR');
+        let mainImage = p.images[0] || 'https://via.placeholder.com/400x300?text=Image+non+disponible';
+        
+        html += `
+        <div class="card">
+            <span class="category-badge">${p.category || 'Produit'}</span>
+            <div class="card-image-container">
+                <img src="${mainImage}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=Image+non+disponible'">
+            </div>
+            <div class="card-body">
+                <h3>${p.name}</h3>
+                ${p.description ? `<p style="color:#888;font-size:12px;">${p.description.substring(0, 80)}...</p>` : ''}
+                <div class="price">${prixFormate} FCFA</div>
+                <button class="buy-btn" onclick="openPurchaseModal('${p.id}')">
+                    📞 Commander
+                </button>
+            </div>
+        </div>`;
+    });
+    grid.innerHTML = html;
+}
+
+// ==================== IMAGE HANDLING ====================
+document.addEventListener('DOMContentLoaded', function() {
+    let dropZone = document.getElementById('imageDropZone');
+    if (dropZone) {
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'), false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'), false);
+        });
+        
+        dropZone.addEventListener('drop', handleDrop, false);
+    }
+});
+
+function handleDrop(e) {
+    let dt = e.dataTransfer;
+    let files = dt.files;
+    handleFiles(files);
+}
+
+function handleFileSelect(event) {
+    let files = event.target.files;
+    handleFiles(files);
+}
+
+function handleFiles(files) {
+    [...files].forEach(file => {
+        if (!file.type.match('image.*')) {
+            toast('❌ Format non supporté : ' + file.name, 'error');
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            toast('❌ Image trop grande (max 5 Mo) : ' + file.name, 'error');
+            return;
+        }
+        
+        let reader = new FileReader();
+        reader.onload = function(e) {
+            tempImages.push(e.target.result);
+            renderImagePreviews();
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+function addImageFromUrl() {
+    let url = document.getElementById('imageUrlInput').value.trim();
+    if (!url) {
+        toast('⚠️ Veuillez entrer une URL', 'error');
+        return;
+    }
+    
+    if (!url.match(/^https?:\/\/.+/i)) {
+        toast('⚠️ URL invalide. Commencez par http:// ou https://', 'error');
+        return;
+    }
+    
+    let img = new Image();
+    img.onload = function() {
+        tempImages.push(url);
+        renderImagePreviews();
+        document.getElementById('imageUrlInput').value = '';
+        toast('✅ Image ajoutée !', 'success');
+    };
+    img.onerror = function() {
+        toast('❌ Impossible de charger cette image', 'error');
+    };
+    img.src = url;
+}
+
+function removeTempImage(index) {
+    tempImages.splice(index, 1);
+    renderImagePreviews();
+}
+
+function renderImagePreviews() {
+    let container = document.getElementById('imagePreview');
+    if (tempImages.length === 0) {
+        container.innerHTML = '';
+        return;
+    }
+    
+    let html = '';
+    tempImages.forEach((img, i) => {
+        html += `
+        <div class="image-preview-item">
+            <img src="${img}" alt="Preview" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect fill=%22%23ddd%22 width=%22100%22 height=%22100%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-size=%2212%22>Erreur</text></svg>'">
+            <button class="remove-img" onclick="removeTempImage(${i})">×</button>
+        </div>`;
+    });
+    container.innerHTML = html;
+}
+
+// ==================== SOUMISSION DE PRODUIT ====================
+function submitProduct() {
+    let category = document.getElementById('category').value;
+    let name = document.getElementById('name').value.trim();
+    let price = document.getElementById('price').value.trim();
+    let phone = document.getElementById('sellerPhone').value.trim();
+    let description = document.getElementById('description').value.trim();
+    
+    if (!category || !name || !price || !phone) {
+        toast('⚠️ Veuillez remplir tous les champs obligatoires', 'error');
+        return;
+    }
+    
+    if (tempImages.length === 0) {
+        toast('⚠️ Veuillez ajouter au moins une image', 'error');
+        return;
+    }
+    
+    if (phone.length < 8) {
+        toast('⚠️ Numéro de téléphone invalide', 'error');
+        return;
+    }
+    
+    let product = {
+        id: Date.now(),
+        category: category,
+        name: name,
+        price: Number(price),
+        images: [...tempImages],
+        sellerPhone: phone,
+        description: description,
+        status: 'pending',
+        date: new Date().toISOString()
+    };
+    
+    allProducts.push(product);
+    localStorage.setItem("mlsugu_all_products", JSON.stringify(allProducts));
+    
+    // Réinitialiser le formulaire
+    document.getElementById('category').value = '';
+    document.getElementById('name').value = '';
+    document.getElementById('price').value = '';
+    document.getElementById('sellerPhone').value = '';
+    document.getElementById('description').value = '';
+    tempImages = [];
+    renderImagePreviews();
+    document.getElementById('imageUrlInput').value = '';
+    
+    updateAdminBadge();
+    toast('✅ Produit soumis ! Il sera visible après validation.', 'success');
+}
+
+// ==================== RENDU BOUTIQUE ====================
+function renderShop() {
+    let searchTerm = (document.getElementById('searchInput')?.value || '').toLowerCase();
+    let categoryFilter = document.getElementById('categoryFilter')?.value || 'all';
+    
+    let approvedProducts = allProducts.filter(p => p.status === 'approved');
+    
+    let filtered = approvedProducts.filter(p => {
+        let matchSearch = p.name.toLowerCase().includes(searchTerm) ||
+                         (p.description && p.description.toLowerCase().includes(searchTerm));
+        let matchCategory = categoryFilter === 'all' || p.category === categoryFilter;
+        return matchSearch && matchCategory;
+    });
+    
+    document.getElementById('productCount').textContent = filtered.length;
+    
+    let grid = document.getElementById('productsGrid');
+    
+    if (filtered.length === 0) {
+        grid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #888;">
+                <h3>🛒 Aucun produit trouvé</h3>
+                <p>${approvedProducts.length === 0 ? 'Soyez le premier à publier !' : 'Essayez une autre recherche.'}</p>
+                ${approvedProducts.length === 0 ? '<button class="btn btn-orange" onclick="show(\'add\')">📢 Publier</button>' : ''}
+            </div>`;
+        return;
+    }
+    
+    let html = '';
+    filtered.forEach(p => {
+        let prixFormate = Number(p.price).toLocaleString('fr-FR');
+        let mainImage = p.images[0] || 'https://via.placeholder.com/400x300?text=Image+non+disponible';
+        
+        html += `
+        <div class="card">
+            <span class="category-badge">${p.category || 'Produit'}</span>
+            <div class="card-image-container">
+                <img src="${mainImage}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=Image+non+disponible'">
+            </div>
+            <div class="card-body">
+                <h3>${p.name}</h3>
+                ${p.description ? `<p style="color:#888;font-size:12px;">${p.description.substring(0, 80)}...</p>` : ''}
+                <div class="price">${prixFormate} FCFA</div>
+                <button class="buy-btn" onclick="openPurchaseModal('${p.id}')">
+                    📞 Commander
+                </button>
+            </div>
+        </div>`;
+    });
+    grid.innerHTML = html;
+}
+
+// ==================== MODAL ACHAT ====================
+function openPurchaseModal(productId) {
+    let p = allProducts.find(prod => prod.id == productId);
+    if (!p) return;
+    
+    document.getElementById('modalProductName').textContent = p.name;
+    document.getElementById('modalProductPrice').textContent = Number(p.price).toLocaleString('fr-FR') + ' FCFA';
+    
+    let message = encodeURIComponent(`Bonjour ML-SUGU, je suis intéressé par : "${p.name}" à ${Number(p.price).toLocaleString('fr-FR')} FCFA.`);
+    document.getElementById('whatsappLink').href = `https://wa.me/${PRIMARY_PHONE}?text=${message}`;
+    
+    document.getElementById('purchaseModal').style.display = 'flex';
+}
+
+// ==================== ADMIN PANEL ====================
+function renderAdmin() {
+    updateAdminBadge();
+    
+    let pendingProducts = allProducts.filter(p => p.status === 'pending');
+    let approvedProducts = allProducts.filter(p => p.status === 'approved');
+    
+    document.getElementById('pendingCount').textContent = pendingProducts.length;
+    document.getElementById('approvedCount').textContent = approvedProducts.length;
+    
+    renderPendingTable();
+    renderApprovedTable();
+    renderAllTable();
+}
+
+function renderPendingTable() {
+    let pending = allProducts.filter(p => p.status === 'pending');
+    let container = document.getElementById('pendingProducts');
+    
+    if (pending.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:#888;">✅ Aucun produit en attente</p>';
+        return;
+    }
+    
+    let html = `<table class="pending-table">
+        <tr><th>Image</th><th>Produit</th><th>Catégorie</th><th>Prix</th><th>📱 Vendeur</th><th>Date</th><th>Actions</th></tr>`;
+    
+    pending.forEach(p => {
+        let img = p.images[0] || 'https://via.placeholder.com/50?text=N/A';
+        html += `<tr>
+            <td><img src="${img}" onerror="this.src='https://via.placeholder.com/50?text=N/A'"></td>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.category}</td>
+            <td>${Number(p.price).toLocaleString('fr-FR')} FCFA</td>
+            <td><strong>📱 ${p.sellerPhone}</strong></td>
+            <td>${new Date(p.date).toLocaleDateString('fr-FR')}</td>
+            <td class="action-btns">
+                <button class="btn-sm btn-approve" onclick="approveProduct(${p.id})">✅ Approuver</button>
+                <button class="btn-sm btn-reject" onclick="rejectProduct(${p.id})">❌ Rejeter</button>
+            </td>
+        </tr>`;
+    });
+    html += '</table>';
+    container.innerHTML = html;
+}
+
+function renderApprovedTable() {
+    let approved = allProducts.filter(p => p.status === 'approved');
+    let container = document.getElementById('approvedProducts');
+    
+    if (approved.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:#888;">Aucun produit approuvé</p>';
+        return;
+    }
+    
+    let html = `<table class="pending-table">
+        <tr><th>Image</th><th>Produit</th><th>Prix</th><th>📱 Vendeur</th><th>Actions</th></tr>`;
+    
+    approved.forEach(p => {
+        let img = p.images[0] || 'https://via.placeholder.com/50?text=N/A';
+        html += `<tr>
+            <td><img src="${img}" onerror="this.src='https://via.placeholder.com/50?text=N/A'"></td>
+            <td>${p.name}</td>
+            <td>${Number(p.price).toLocaleString('fr-FR')} FCFA</td>
+            <td>📱 ${p.sellerPhone}</td>
+            <td class="action-btns">
+                <button class="btn-sm btn-reject" onclick="rejectProduct(${p.id})">❌ Retirer</button>
+            </td>
+        </tr>`;
+    });
+    html += '</table>';
+    container.innerHTML = html;
+}
+
+function renderAllTable() {
+    let container = document.getElementById('allProducts');
+    
+    if (allProducts.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:#888;">Aucun produit</p>';
+        return;
+    }
+    
+    let html = `<table class="pending-table">
+        <tr><th>Image</th><th>Produit</th><th>Statut</th><th>Prix</th><th>📱 Vendeur</th><th>Actions</th></tr>`;
+    
+    allProducts.forEach(p => {
+        let img = p.images[0] || 'https://via.placeholder.com/50?text=N/A';
+        let statusBadge = p.status === 'approved' ? '<span style="color:#28a745;">✅ Approuvé</span>' :
+                          p.status === 'pending' ? '<span style="color:#ffc107;">⏳ En attente</span>' :
+                          '<span style="color:#dc3545;">❌ Rejeté</span>';
+        html += `<tr>
+            <td><img src="${img}" onerror="this.src='https://via.placeholder.com/50?text=N/A'"></td>
+            <td>${p.name}</td>
+            <td>${statusBadge}</td>
+            <td>${Number(p.price).toLocaleString('fr-FR')} FCFA</td>
+            <td>📱 ${p.sellerPhone}</td>
+            <td class="action-btns">
+                ${p.status !== 'approved' ? `<button class="btn-sm btn-approve" onclick="approveProduct(${p.id})">✅</button>` : ''}
+                <button class="btn-sm btn-reject" onclick="rejectProduct(${p.id})">🗑️</button>
+             </td>
+        </tr>`;
+    });
+    html += '</table>';
+    container.innerHTML = html;
+}
+
+function switchAdminTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
+    if (event && event.target) event.target.classList.add('active-tab');
+    else if (document.querySelector('.tab-btn')) document.querySelector('.tab-btn').classList.add('active-tab');
+    
+    document.getElementById('pendingProducts').style.display = tab === 'pending' ? 'block' : 'none';
+    document.getElementById('approvedProducts').style.display = tab === 'approved' ? 'block' : 'none';
+    document.getElementById('allProducts').style.display = tab === 'all' ? 'block' : 'none';
+}
+
+function approveProduct(id) {
+    let product = allProducts.find(p => p.id == id);
+    if (product && confirm(`✅ Approuver "${product.name}" ?`)) {
+        product.status = 'approved';
+        localStorage.setItem("mlsugu_all_products", JSON.stringify(allProducts));
+        renderAdmin();
+        updateAdminBadge();
+        toast('✅ Produit approuvé et visible publiquement !', 'success');
+    }
+}
+
+function approveAll() {
+    let pending = allProducts.filter(p => p.status === 'pending');
+    if (pending.length === 0) {
+        toast('Aucun produit en attente', 'info');
+        return;
+    }
+    if (confirm(`✅ Approuver ${pending.length} produit(s) ?`)) {
+        pending.forEach(p => p.status = 'approved');
+        localStorage.setItem("mlsugu_all_products", JSON.stringify(allProducts));
+        renderAdmin();
+        updateAdminBadge();
+        toast(`✅ ${pending.length} produit(s) approuvé(s) !`, 'success');
+    }
+}
+
+function rejectProduct(id) {
+    let product = allProducts.find(p => p.id == id);
+    if (product && confirm(`❌ Supprimer "${product.name}" ?`)) {
+        allProducts = allProducts.filter(p => p.id != id);
+        localStorage.setItem("mlsugu_all_products", JSON.stringify(allProducts));
+        renderAdmin();
+        updateAdminBadge();
+        toast('🗑️ Produit supprimé', 'info');
+    }
+}
+
+function updateAdminBadge() {
+    let pending = allProducts.filter(p => p.status === 'pending').length;
+    let badge = document.getElementById('adminBadge');
+    if (badge) {
+        badge.textContent = pending;
+        badge.style.display = pending > 0 ? 'inline' : 'none';
+    }
+}
+
+function exportProducts() {
+    if (allProducts.length === 0) {
+        toast('Aucun produit à exporter', 'error');
+        return;
+    }
+    
+    let csv = 'Catégorie,Nom,Prix,Images,Téléphone,Description,Statut,Date\n';
+    allProducts.forEach(p => {
+        csv += `"${p.category}","${p.name}","${p.price}","${p.images.join(';')}","${p.sellerPhone}","${p.description}","${p.status}","${p.date}"\n`;
+    });
+    
+    let blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+    let url = URL.createObjectURL(blob);
+    let a = document.createElement('a');
+    a.href = url;
+    a.download = 'mlsugu_produits_' + new Date().toISOString().split('T')[0] + '.csv';
+    a.click();
+    toast('📥 Export réussi !', 'success');
+}
+
+// ==================== BULK IMPORT ====================
+let pendingBulkProducts = [];
+
+function parseBulkImport() {
+    let input = document.getElementById('bulkInput').value.trim();
+    if (!input) {
+        toast('⚠️ Veuillez coller des produits', 'error');
+        return;
+    }
+    
+    let lines = input.split('\n');
+    pendingBulkProducts = [];
+    let errors = [];
+    
+    lines.forEach((line, idx) => {
+        line = line.trim();
+        if (!line) return;
+        
+        let parts = line.split('|');
+        if (parts.length < 4) {
+            errors.push(`Ligne ${idx + 1}: format incomplet`);
+            return;
+        }
+        
+        pendingBulkProducts.push({
+            id: Date.now() + idx,
+            category: parts[0].trim(),
+            name: parts[1].trim(),
+            price: Number(parts[2].trim()),
+            images: [parts[3].trim()],
+            sellerPhone: parts[4] ? parts[4].trim() : 'Non spécifié',
+            description: parts[5] ? parts[5].trim() : '',
+            status: 'pending',
+            date: new Date().toISOString()
+        });
+    });
+    
+    let preview = document.getElementById('bulkPreview');
+    if (pendingBulkProducts.length === 0) {
+        preview.innerHTML = '<p style="color:#dc3545;">❌ Aucun produit valide trouvé</p>';
+        return;
+    }
+    
+    let html = `<p style="color:#28a745;">✅ ${pendingBulkProducts.length} produit(s) prêt(s)</p>`;
+    html += '<table class="pending-table"><tr><th>Catégorie</th><th>Nom</th><th>Prix</th><th>Tél</th></tr>';
+    pendingBulkProducts.forEach(p => {
+        html += `<tr><td>${p.category}</td><td>${p.name}</td><td>${Number(p.price).toLocaleString('fr-FR')} FCFA</td><td>${p.sellerPhone}</td></tr>`;
+    });
+    html += '</table>';
+    preview.innerHTML = html;
+}
+
+function executeBulkImport() {
+    if (pendingBulkProducts.length === 0) {
+        toast('⚠️ Faites d\'abord un aperçu', 'error');
+        return;
+    }
+    
+    if (confirm(`📥 Importer ${pendingBulkProducts.length} produit(s) ?`)) {
+        allProducts = allProducts.concat(pendingBulkProducts);
+        localStorage.setItem("mlsugu_all_products", JSON.stringify(allProducts));
+        
+        let phones = [...new Set(pendingBulkProducts.map(p => p.sellerPhone))];
+        toast(`✅ ${pendingBulkProducts.length} produit(s) importé(s) ! Vendeurs : ${phones.join(', ')}`, 'success');
+        
+        pendingBulkProducts = [];
+        document.getElementById('bulkInput').value = '';
+        document.getElementById('bulkPreview').innerHTML = '';
+        updateAdminBadge();
+    }
+}
+
+function importFromFile(event) {
+    let file = event.target.files[0];
+    if (!file) return;
+    
+    let reader = new FileReader();
+    reader.onload = function(e) {
+        document.getElementById('bulkInput').value = e.target.result;
+        parseBulkImport();
+    };
+    reader.readAsText(file, 'UTF-8');
+}
+
+// ==================== INITIALISATION ====================
+function init() {
+    renderShop();
+    renderHomeProducts();
+    updateAdminBadge();
+    
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.style.display = 'none';
+        }
+    };
+}
+
+init();
+</script>
+
+</body>
+</html>
